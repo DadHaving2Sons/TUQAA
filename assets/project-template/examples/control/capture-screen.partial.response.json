@@ -1,0 +1,23 @@
+{
+  "command_id": "capture_screen",
+  "request_id": "capture-001",
+  "status": "partial",
+  "flush_performed": false,
+  "frames": [
+    {
+      "frame_id": "camera-991",
+      "acquired_at_monotonic_ms": 92837480,
+      "received_at_monotonic_ms": 92837610,
+      "path": "/absolute/path/to/qa-project/evidence/frame-991.png",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mime_type": "image/png",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "error": {
+    "code": "partial-capture",
+    "message": "Only one of three requested frames was acquired.",
+    "retryable": true
+  }
+}

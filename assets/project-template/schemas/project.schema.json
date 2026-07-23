@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project.schema.json",
+  "title": "TV UI QA project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "device_profile",
+    "control_commands",
+    "perception_policy",
+    "safety_policy",
+    "menu_tree",
+    "fixture_manifest",
+    "ui_packs"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "device_profile": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "control_commands": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "perception_policy": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "safety_policy": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "menu_tree": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "fixture_manifest": {
+      "$ref": "#/$defs/relativeJsonPath"
+    },
+    "ui_packs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ui/[a-z0-9][a-z0-9._-]*$"
+      }
+    }
+  },
+  "$defs": {
+    "relativeJsonPath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.).+\\.json$"
+    }
+  }
+}

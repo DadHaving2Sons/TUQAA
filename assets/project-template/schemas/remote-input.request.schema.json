@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "remote-input.request.schema.json",
+  "title": "remote_input request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "command_id",
+    "run_id",
+    "request_id",
+    "action_epoch",
+    "key",
+    "not_after_monotonic_ms"
+  ],
+  "properties": {
+    "command_id": {
+      "const": "remote_input"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_epoch": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "not_after_monotonic_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

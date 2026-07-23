@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/device.schema.json",
+  "schema_version": 1,
+  "device": {
+    "id": "replace-with-device-id",
+    "model": "replace-with-model",
+    "firmware": "replace-with-firmware",
+    "locale": "ko-KR",
+    "theme": "default",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "internal_processing": {
+    "perception_p99_latency_ms": 600
+  },
+  "calibration": {
+    "measured_at": null,
+    "sample_count": 0,
+    "render_settle_p99_ms": 500
+  }
+}

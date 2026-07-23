@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/perception-policy.schema.json",
+  "schema_version": 1,
+  "normalization": {
+    "require_tv_panel_detection": true,
+    "correct_perspective": true,
+    "canonical_resolution": [
+      1920,
+      1080
+    ],
+    "mask_dynamic_regions": true
+  },
+  "quality_gate": {
+    "calibrated": false,
+    "metrics": {
+      "panel_coverage_min": null,
+      "sharpness_min": null,
+      "underexposed_fraction_max": null,
+      "overexposed_fraction_max": null,
+      "glare_fraction_max": null
+    },
+    "on_failure": "INCONCLUSIVE_VISUAL"
+  },
+  "freshness": {
+    "require_distinct_hashes": true,
+    "prefer_frame_id": true,
+    "prefer_acquired_at": true,
+    "minimum_distinct_frames": 2,
+    "on_untrusted_causality": "INCONCLUSIVE_TIMING"
+  },
+  "fusion": {
+    "minimum_distinct_channels": 2,
+    "require_forbidden_absence": true,
+    "use_vlm_as_execution_oracle": false
+  }
+}

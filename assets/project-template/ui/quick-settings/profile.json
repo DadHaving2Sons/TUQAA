@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schemas/ui-profile.schema.json",
+  "schema_version": 1,
+  "ui_id": "quick-settings",
+  "display_name": "Quick Settings example",
+  "applies_to": {
+    "models": [
+      "*"
+    ],
+    "firmwares": [
+      "*"
+    ],
+    "locales": [
+      "ko-KR",
+      "en-US"
+    ],
+    "themes": [
+      "default"
+    ],
+    "resolutions": [
+      "1920x1080"
+    ]
+  },
+  "detectors": [],
+  "states": {
+    "quick-settings.picture": {
+      "required_evidence": [
+        {
+          "id": "quick-panel-layout",
+          "channel": "layout",
+          "roi_norm": [
+            0.64,
+            0.0,
+            0.36,
+            1.0
+          ],
+          "matcher": {
+            "type": "right-side-panel"
+          }
+        },
+        {
+          "id": "picture-label",
+          "channel": "ocr",
+          "roi_norm": [
+            0.68,
+            0.16,
+            0.28,
+            0.12
+          ],
+          "matcher": {
+            "type": "fuzzy-text",
+            "expected_any": [
+              "화면 모드",
+              "Picture Mode"
+            ],
+            "max_edit_ratio": 0.25
+          }
+        },
+        {
+          "id": "picture-focus",
+          "channel": "focus",
+          "roi_norm": [
+            0.66,
+            0.13,
+            0.32,
+            0.18
+          ],
+          "matcher": {
+            "type": "highlight-change"
+          }
+        }
+      ],
+      "forbidden_evidence": [
+        "confirmation-dialog",
+        "sound-focus"
+      ],
+      "dynamic_masks": [
+        [
+          0.0,
+          0.0,
+          0.64,
+          1.0
+        ]
+      ],
+      "min_confidence": 0.9,
+      "min_candidate_margin": 0.1
+    },
+    "quick-settings.sound": {
+      "required_evidence": [
+        {
+          "id": "quick-panel-layout",
+          "channel": "layout",
+          "roi_norm": [
+            0.64,
+            0.0,
+            0.36,
+            1.0
+          ],
+          "matcher": {
+            "type": "right-side-panel"
+          }
+        },
+        {
+          "id": "sound-label",
+          "channel": "ocr",
+          "roi_norm": [
+            0.68,
+            0.30,
+            0.28,
+            0.12
+          ],
+          "matcher": {
+            "type": "fuzzy-text",
+            "expected_any": [
+              "사운드 모드",
+              "Sound Mode"
+            ],
+            "max_edit_ratio": 0.25
+          }
+        },
+        {
+          "id": "sound-focus",
+          "channel": "focus",
+          "roi_norm": [
+            0.66,
+            0.27,
+            0.32,
+            0.18
+          ],
+          "matcher": {
+            "type": "highlight-change"
+          }
+        }
+      ],
+      "forbidden_evidence": [
+        "confirmation-dialog",
+        "picture-focus"
+      ],
+      "dynamic_masks": [
+        [
+          0.0,
+          0.0,
+          0.64,
+          1.0
+        ]
+      ],
+      "min_confidence": 0.9,
+      "min_candidate_margin": 0.1
+    }
+  }
+}

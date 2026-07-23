@@ -1,0 +1,11 @@
+{
+  "command_id": "remote_input",
+  "request_id": "remote-001",
+  "status": "timeout",
+  "accepted_at_monotonic_ms": null,
+  "error": {
+    "code": "transport-timeout",
+    "message": "The transport did not return a definitive acknowledgement.",
+    "retryable": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "command_id": "capture_screen",
+  "request_id": "capture-001",
+  "status": "complete",
+  "flush_performed": false,
+  "frames": [
+    {
+      "frame_id": "camera-991",
+      "acquired_at_monotonic_ms": 92837480,
+      "received_at_monotonic_ms": 92837610,
+      "path": "/absolute/path/to/qa-project/evidence/frame-991.png",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mime_type": "image/png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "frame_id": "camera-992",
+      "acquired_at_monotonic_ms": 92837680,
+      "received_at_monotonic_ms": 92837810,
+      "path": "/absolute/path/to/qa-project/evidence/frame-992.png",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "mime_type": "image/png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "frame_id": "camera-993",
+      "acquired_at_monotonic_ms": 92837880,
+      "received_at_monotonic_ms": 92838010,
+      "path": "/absolute/path/to/qa-project/evidence/frame-993.png",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "mime_type": "image/png",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "error": null
+}

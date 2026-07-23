@@ -1,0 +1,5 @@
+{
+  "$schema": "../../schemas/fixture-manifest.schema.json",
+  "schema_version": 1,
+  "assets": []
+}

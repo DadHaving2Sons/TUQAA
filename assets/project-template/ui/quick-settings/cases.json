@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/qa-cases.schema.json",
+  "schema_version": 1,
+  "suite_id": "quick-settings-smoke",
+  "ui_id": "quick-settings",
+  "cases": [
+    {
+      "id": "quick-settings.open-and-move-focus",
+      "title": "퀵 설정 열기 및 포커스 이동",
+      "severity": "major",
+      "risk": "reversible",
+      "preconditions": {
+        "anchor_state": "content.fullscreen",
+        "no_modal": true
+      },
+      "steps": [
+        {
+          "transition": "open-quick-settings",
+          "expect_state": "quick-settings.picture",
+          "within_ms": 3000
+        },
+        {
+          "transition": "move-picture-to-sound",
+          "expect_state": "quick-settings.sound",
+          "within_ms": 2600
+        }
+      ],
+      "assertions": [
+        {
+          "type": "state",
+          "expected": "quick-settings.sound"
+        },
+        {
+          "type": "forbidden-evidence-absent",
+          "ids": [
+            "confirmation-dialog"
+          ]
+        }
+      ],
+      "cleanup": {
+        "transition_path": [
+          "close-quick-settings-from-sound"
+        ],
+        "expect_state": "content.fullscreen",
+        "required": true
+      },
+      "result_policy": {
+        "confirmed_fail_repetitions": 2,
+        "low_quality_result": "INCONCLUSIVE_VISUAL",
+        "expired_menu_result": "INCONCLUSIVE_TIMING"
+      }
+    }
+  ]
+}

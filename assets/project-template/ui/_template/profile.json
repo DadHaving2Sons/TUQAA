@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/ui-profile.schema.json",
+  "schema_version": 1,
+  "ui_id": "__UI_ID__",
+  "display_name": "__DISPLAY_NAME__",
+  "applies_to": {
+    "models": [],
+    "firmwares": [],
+    "locales": [
+      "ko-KR"
+    ],
+    "themes": [
+      "default"
+    ],
+    "resolutions": []
+  },
+  "detectors": [],
+  "states": {}
+}

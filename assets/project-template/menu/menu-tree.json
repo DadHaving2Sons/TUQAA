@@ -1,0 +1,113 @@
+{
+  "$schema": "../schemas/menu-tree.schema.json",
+  "schema_version": 1,
+  "states": [
+    {
+      "id": "content.fullscreen",
+      "ui_id": "common",
+      "stable_anchor": true,
+      "ephemeral": false,
+      "recognition_id": "content.fullscreen"
+    },
+    {
+      "id": "quick-settings.picture",
+      "ui_id": "quick-settings",
+      "stable_anchor": false,
+      "ephemeral": true,
+      "conservative_timeout_ms": 7000,
+      "expiry_state": "content.fullscreen",
+      "recognition_id": "quick-settings.picture"
+    },
+    {
+      "id": "quick-settings.sound",
+      "ui_id": "quick-settings",
+      "stable_anchor": false,
+      "ephemeral": true,
+      "conservative_timeout_ms": 7000,
+      "expiry_state": "content.fullscreen",
+      "recognition_id": "quick-settings.sound"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "open-quick-settings",
+      "from": "content.fullscreen",
+      "key": "MENU",
+      "to": "quick-settings.picture",
+      "effect": "open-overlay",
+      "risk": "reversible-navigation",
+      "settle_ms": {
+        "min": 150,
+        "max": 900
+      },
+      "deadline_ms": 3000,
+      "retry": "source-reconfirmed-only",
+      "starts_or_renews_lease": true,
+      "recovery": false
+    },
+    {
+      "id": "move-picture-to-sound",
+      "from": "quick-settings.picture",
+      "key": "DOWN",
+      "to": "quick-settings.sound",
+      "effect": "move-focus",
+      "risk": "reversible-navigation",
+      "settle_ms": {
+        "min": 80,
+        "max": 450
+      },
+      "deadline_ms": 2600,
+      "retry": "source-reconfirmed-only",
+      "starts_or_renews_lease": true,
+      "recovery": false
+    },
+    {
+      "id": "move-sound-to-picture",
+      "from": "quick-settings.sound",
+      "key": "UP",
+      "to": "quick-settings.picture",
+      "effect": "move-focus",
+      "risk": "reversible-navigation",
+      "settle_ms": {
+        "min": 80,
+        "max": 450
+      },
+      "deadline_ms": 2600,
+      "retry": "source-reconfirmed-only",
+      "starts_or_renews_lease": true,
+      "recovery": false
+    },
+    {
+      "id": "close-quick-settings-from-picture",
+      "from": "quick-settings.picture",
+      "key": "BACK",
+      "to": "content.fullscreen",
+      "effect": "close-overlay",
+      "risk": "reversible-navigation",
+      "settle_ms": {
+        "min": 100,
+        "max": 700
+      },
+      "deadline_ms": 2800,
+      "retry": "source-reconfirmed-only",
+      "starts_or_renews_lease": false,
+      "recovery": true
+    },
+    {
+      "id": "close-quick-settings-from-sound",
+      "from": "quick-settings.sound",
+      "key": "BACK",
+      "to": "content.fullscreen",
+      "effect": "close-overlay",
+      "risk": "reversible-navigation",
+      "settle_ms": {
+        "min": 100,
+        "max": 700
+      },
+      "deadline_ms": 2800,
+      "retry": "source-reconfirmed-only",
+      "starts_or_renews_lease": false,
+      "recovery": true
+    }
+  ]
+}

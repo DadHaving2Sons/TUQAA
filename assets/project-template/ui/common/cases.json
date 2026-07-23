@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/qa-cases.schema.json",
+  "schema_version": 1,
+  "suite_id": "common-anchor-checks",
+  "ui_id": "common",
+  "cases": []
+}

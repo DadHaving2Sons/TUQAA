@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qa-cases.schema.json",
+  "title": "TV UI QA cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "suite_id",
+    "ui_id",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "suite_id": {
+      "$ref": "#/$defs/id"
+    },
+    "ui_id": {
+      "$ref": "#/$defs/id"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transition",
+        "expect_state",
+        "within_ms"
+      ],
+      "properties": {
+        "transition": {
+          "$ref": "#/$defs/id"
+        },
+        "expect_state": {
+          "$ref": "#/$defs/id"
+        },
+        "within_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "state",
+            "evidence-present",
+            "forbidden-evidence-absent",
+            "value",
+            "value-range",
+            "persistence"
+          ]
+        },
+        "expected": {},
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "state"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "evidence-present",
+                  "forbidden-evidence-absent"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "ids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "value",
+                  "persistence"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "expected"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "value-range"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "min",
+              "max"
+            ]
+          }
+        }
+      ]
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "severity",
+        "risk",
+        "preconditions",
+        "steps",
+        "assertions",
+        "cleanup",
+        "result_policy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "minor",
+            "major",
+            "critical"
+          ]
+        },
+        "risk": {
+          "enum": [
+            "observation-only",
+            "reversible",
+            "setting-change",
+            "destructive"
+          ]
+        },
+        "preconditions": {
+          "type": "object",
+          "required": [
+            "anchor_state"
+          ],
+          "properties": {
+            "anchor_state": {
+              "$ref": "#/$defs/id"
+            },
+            "no_modal": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/assertion"
+          }
+        },
+        "cleanup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "transition_path",
+            "expect_state",
+            "required"
+          ],
+          "properties": {
+            "transition_path": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "expect_state": {
+              "$ref": "#/$defs/id"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "result_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmed_fail_repetitions",
+            "low_quality_result",
+            "expired_menu_result"
+          ],
+          "properties": {
+            "confirmed_fail_repetitions": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "low_quality_result": {
+              "const": "INCONCLUSIVE_VISUAL"
+            },
+            "expired_menu_result": {
+              "const": "INCONCLUSIVE_TIMING"
+            }
+          }
+        }
+      }
+    }
+  }
+}

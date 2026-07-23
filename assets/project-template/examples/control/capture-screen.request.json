@@ -1,0 +1,9 @@
+{
+  "command_id": "capture_screen",
+  "run_id": "smoke-001",
+  "request_id": "capture-001",
+  "count": 3,
+  "interval_ms": 200,
+  "flush_before": false,
+  "not_after_monotonic_ms": 92840000
+}

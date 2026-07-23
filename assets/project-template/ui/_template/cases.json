@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/qa-cases.schema.json",
+  "schema_version": 1,
+  "suite_id": "__UI_ID__-suite",
+  "ui_id": "__UI_ID__",
+  "cases": []
+}

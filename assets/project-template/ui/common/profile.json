@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/ui-profile.schema.json",
+  "schema_version": 1,
+  "ui_id": "common",
+  "display_name": "Common anchors and dialogs",
+  "applies_to": {
+    "models": [
+      "*"
+    ],
+    "firmwares": [
+      "*"
+    ],
+    "locales": [
+      "ko-KR",
+      "en-US"
+    ],
+    "themes": [
+      "default"
+    ],
+    "resolutions": [
+      "1920x1080"
+    ]
+  },
+  "detectors": [
+    {
+      "id": "confirmation-dialog",
+      "channel": "layout",
+      "roi_norm": [
+        0.2,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "matcher": {
+        "type": "center-modal-panel"
+      }
+    }
+  ],
+  "states": {
+    "content.fullscreen": {
+      "required_evidence": [
+        {
+          "id": "tv-panel-layout",
+          "channel": "layout",
+          "roi_norm": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "matcher": {
+            "type": "tv-panel-detected"
+          }
+        },
+        {
+          "id": "configured-source-oracle",
+          "channel": "value",
+          "roi_norm": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "matcher": {
+            "type": "device-specific-source-oracle"
+          }
+        }
+      ],
+      "forbidden_evidence": [
+        "quick-panel-layout",
+        "confirmation-dialog"
+      ],
+      "dynamic_masks": [],
+      "min_confidence": 0.9,
+      "min_candidate_margin": 0.1
+    }
+  }
+}

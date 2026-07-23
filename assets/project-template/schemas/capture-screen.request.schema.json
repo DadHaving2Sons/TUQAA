@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capture-screen.request.schema.json",
+  "title": "capture_screen request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "command_id",
+    "run_id",
+    "request_id",
+    "count",
+    "interval_ms",
+    "flush_before",
+    "not_after_monotonic_ms"
+  ],
+  "properties": {
+    "command_id": {
+      "const": "capture_screen"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "interval_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "flush_before": {
+      "type": "boolean"
+    },
+    "not_after_monotonic_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

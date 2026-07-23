@@ -1,0 +1,8 @@
+{
+  "command_id": "remote_input",
+  "run_id": "smoke-001",
+  "request_id": "remote-001",
+  "action_epoch": 1,
+  "key": "MENU",
+  "not_after_monotonic_ms": 92837462
+}

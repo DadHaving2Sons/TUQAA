@@ -1,0 +1,65 @@
+{
+  "$schema": "../schemas/safety-policy.schema.json",
+  "schema_version": 1,
+  "thresholds": {
+    "min_state_confidence": 0.9,
+    "min_action_confidence": 0.94,
+    "min_assertion_confidence": 0.9,
+    "min_candidate_margin": 0.1,
+    "required_distinct_evidence_channels": 2,
+    "consensus_frames": 2,
+    "consensus_window": 3
+  },
+  "timing": {
+    "max_observation_age_ms": 800,
+    "min_safety_margin_ms": 500,
+    "max_recaptures_without_action": 3,
+    "max_reentry_attempts": 2,
+    "max_same_transition_attempts": 1,
+    "max_total_commands": 20
+  },
+  "execution": {
+    "max_in_flight_commands": 1,
+    "auto_retry_on_unknown_effect": false,
+    "allow_unverified_key_sequences": false,
+    "bounded_navigation_sequence": {
+      "enabled": false,
+      "max_keys": 2,
+      "forbidden_keys": [
+        "OK",
+        "ENTER",
+        "POWER",
+        "BACK",
+        "HOME"
+      ]
+    }
+  },
+  "risk": {
+    "blocked_keys": [
+      "POWER",
+      "FACTORY_RESET",
+      "PURCHASE"
+    ],
+    "explicit_authorization_effects": [
+      "commit",
+      "delete",
+      "factory-reset",
+      "purchase",
+      "account",
+      "power"
+    ]
+  },
+  "result": {
+    "allowed_outcomes": [
+      "PASS",
+      "FAIL_CONFIRMED",
+      "INCONCLUSIVE_VISUAL",
+      "INCONCLUSIVE_TIMING",
+      "INFRA_ERROR",
+      "SAFETY_ABORT",
+      "CLEANUP_REQUIRED"
+    ],
+    "low_quality_capture": "INCONCLUSIVE_VISUAL",
+    "unknown_command_effect": "INCONCLUSIVE_TIMING"
+  }
+}

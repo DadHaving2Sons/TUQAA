@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "menu-tree.schema.json",
+  "title": "TV UI state and transition graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transition"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ui_id",
+        "stable_anchor",
+        "ephemeral",
+        "recognition_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ui_id": {
+          "$ref": "#/$defs/id"
+        },
+        "stable_anchor": {
+          "type": "boolean"
+        },
+        "ephemeral": {
+          "type": "boolean"
+        },
+        "conservative_timeout_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expiry_state": {
+          "$ref": "#/$defs/id"
+        },
+        "recognition_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ephemeral": {
+                "const": true
+              }
+            },
+            "required": [
+              "ephemeral"
+            ]
+          },
+          "then": {
+            "required": [
+              "conservative_timeout_ms",
+              "expiry_state"
+            ]
+          }
+        }
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "key",
+        "to",
+        "effect",
+        "risk",
+        "settle_ms",
+        "deadline_ms",
+        "retry",
+        "starts_or_renews_lease",
+        "recovery"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_-]+$"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "effect": {
+          "$ref": "#/$defs/id"
+        },
+        "risk": {
+          "enum": [
+            "reversible-navigation",
+            "setting-change",
+            "commit",
+            "destructive"
+          ]
+        },
+        "settle_ms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retry": {
+          "enum": [
+            "never",
+            "source-reconfirmed-only"
+          ]
+        },
+        "starts_or_renews_lease": {
+          "type": "boolean"
+        },
+        "recovery": {
+          "type": "boolean"
+        },
+        "requires_explicit_authorization": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perception-policy.schema.json",
+  "title": "TV UI perception safety policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "normalization",
+    "quality_gate",
+    "freshness",
+    "fusion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_tv_panel_detection",
+        "correct_perspective",
+        "canonical_resolution",
+        "mask_dynamic_regions"
+      ],
+      "properties": {
+        "require_tv_panel_detection": {
+          "const": true
+        },
+        "correct_perspective": {
+          "type": "boolean"
+        },
+        "canonical_resolution": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            }
+          ],
+          "items": false
+        },
+        "mask_dynamic_regions": {
+          "const": true
+        }
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibrated",
+        "metrics",
+        "on_failure"
+      ],
+      "properties": {
+        "calibrated": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "panel_coverage_min",
+            "sharpness_min",
+            "underexposed_fraction_max",
+            "overexposed_fraction_max",
+            "glare_fraction_max"
+          ],
+          "properties": {
+            "panel_coverage_min": {
+              "$ref": "#/$defs/nullableRatio"
+            },
+            "sharpness_min": {
+              "$ref": "#/$defs/nullableNonnegative"
+            },
+            "underexposed_fraction_max": {
+              "$ref": "#/$defs/nullableRatio"
+            },
+            "overexposed_fraction_max": {
+              "$ref": "#/$defs/nullableRatio"
+            },
+            "glare_fraction_max": {
+              "$ref": "#/$defs/nullableRatio"
+            }
+          }
+        },
+        "on_failure": {
+          "const": "INCONCLUSIVE_VISUAL"
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_distinct_hashes",
+        "prefer_frame_id",
+        "prefer_acquired_at",
+        "minimum_distinct_frames",
+        "on_untrusted_causality"
+      ],
+      "properties": {
+        "require_distinct_hashes": {
+          "const": true
+        },
+        "prefer_frame_id": {
+          "type": "boolean"
+        },
+        "prefer_acquired_at": {
+          "type": "boolean"
+        },
+        "minimum_distinct_frames": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "on_untrusted_causality": {
+          "const": "INCONCLUSIVE_TIMING"
+        }
+      }
+    },
+    "fusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_distinct_channels",
+        "require_forbidden_absence",
+        "use_vlm_as_execution_oracle"
+      ],
+      "properties": {
+        "minimum_distinct_channels": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "require_forbidden_absence": {
+          "const": true
+        },
+        "use_vlm_as_execution_oracle": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nullableNonnegative": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "nullableRatio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safety-policy.schema.json",
+  "title": "TV UI QA safety policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "thresholds",
+    "timing",
+    "execution",
+    "risk",
+    "result"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_state_confidence",
+        "min_action_confidence",
+        "min_assertion_confidence",
+        "min_candidate_margin",
+        "required_distinct_evidence_channels",
+        "consensus_frames",
+        "consensus_window"
+      ],
+      "properties": {
+        "min_state_confidence": {
+          "$ref": "#/$defs/ratio"
+        },
+        "min_action_confidence": {
+          "$ref": "#/$defs/ratio"
+        },
+        "min_assertion_confidence": {
+          "$ref": "#/$defs/ratio"
+        },
+        "min_candidate_margin": {
+          "$ref": "#/$defs/ratio"
+        },
+        "required_distinct_evidence_channels": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "consensus_frames": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "consensus_window": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_observation_age_ms",
+        "min_safety_margin_ms",
+        "max_recaptures_without_action",
+        "max_reentry_attempts",
+        "max_same_transition_attempts",
+        "max_total_commands"
+      ],
+      "properties": {
+        "max_observation_age_ms": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "min_safety_margin_ms": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "max_recaptures_without_action": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "max_reentry_attempts": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "max_same_transition_attempts": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "max_total_commands": {
+          "$ref": "#/$defs/positiveInteger"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_in_flight_commands",
+        "auto_retry_on_unknown_effect",
+        "allow_unverified_key_sequences",
+        "bounded_navigation_sequence"
+      ],
+      "properties": {
+        "max_in_flight_commands": {
+          "const": 1
+        },
+        "auto_retry_on_unknown_effect": {
+          "const": false
+        },
+        "allow_unverified_key_sequences": {
+          "const": false
+        },
+        "bounded_navigation_sequence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "max_keys",
+            "forbidden_keys"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "max_keys": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "forbidden_keys": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9_-]+$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocked_keys",
+        "explicit_authorization_effects"
+      ],
+      "properties": {
+        "blocked_keys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]+$"
+          }
+        },
+        "explicit_authorization_effects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_outcomes",
+        "low_quality_capture",
+        "unknown_command_effect"
+      ],
+      "properties": {
+        "allowed_outcomes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "low_quality_capture": {
+          "const": "INCONCLUSIVE_VISUAL"
+        },
+        "unknown_command_effect": {
+          "const": "INCONCLUSIVE_TIMING"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "positiveInteger": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

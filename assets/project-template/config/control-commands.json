@@ -1,0 +1,61 @@
+{
+  "$schema": "../schemas/control-commands.schema.json",
+  "schema_version": 1,
+  "contract_version": "tv-control-v1",
+  "commands": {
+    "remote_input": {
+      "command_id": "remote_input",
+      "tool": "replace-with-remote-input-tool",
+      "enabled": false,
+      "timeout_ms": 1000,
+      "p99_latency_ms": 300,
+      "request_schema": "schemas/remote-input.request.schema.json",
+      "response_schema": "schemas/remote-input.response.schema.json",
+      "supports_deadline": false,
+      "key_catalog": [
+        {
+          "id": "MENU",
+          "description": "Open the context-specific menu or quick settings overlay.",
+          "risk": "reversible-navigation",
+          "enabled": true
+        },
+        {
+          "id": "UP",
+          "description": "Move focus up by one declared transition.",
+          "risk": "reversible-navigation",
+          "enabled": true
+        },
+        {
+          "id": "DOWN",
+          "description": "Move focus down by one declared transition.",
+          "risk": "reversible-navigation",
+          "enabled": true
+        },
+        {
+          "id": "BACK",
+          "description": "Return through a state-specific declared recovery transition.",
+          "risk": "reversible-navigation",
+          "enabled": true
+        }
+      ]
+    },
+    "capture_screen": {
+      "command_id": "capture_screen",
+      "tool": "replace-with-screen-capture-tool",
+      "enabled": false,
+      "timeout_ms": 2500,
+      "p99_latency_ms": 1200,
+      "request_schema": "schemas/capture-screen.request.schema.json",
+      "response_schema": "schemas/capture-screen.response.schema.json",
+      "evidence_root": "evidence",
+      "default_burst": {
+        "count": 3,
+        "interval_ms": 200,
+        "flush_before": false
+      },
+      "provides_frame_id": false,
+      "provides_acquired_at": false,
+      "supports_buffer_flush": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "schemas/project.schema.json",
+  "schema_version": 1,
+  "project_id": "replace-with-project-id",
+  "device_profile": "config/device.json",
+  "control_commands": "config/control-commands.json",
+  "perception_policy": "config/perception-policy.json",
+  "safety_policy": "config/safety-policy.json",
+  "menu_tree": "menu/menu-tree.json",
+  "fixture_manifest": "fixtures/reference-screens/manifest.json",
+  "ui_packs": [
+    "ui/common",
+    "ui/quick-settings"
+  ]
+}
